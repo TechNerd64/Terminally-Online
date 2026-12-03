@@ -1,15 +1,23 @@
-from playwright.sync_api import sync_playwright, Playwright
+from playwright.sync_api import sync_playwright
 
-def run(playwright: Playwright):
-    browser = playwright.chromium.launch(headless=False)
-    page = browser.new_page()
-    page.goto("https://www.google.com")
-    page.fill("input[name='q']", "Playwright Python")
-
-    page.wait_for_timeout(1000)
-    print("closing browser...")
-    browser.close()
-    print("browser closed.")
+print("Starting Playwright...")
 
 with sync_playwright() as playwright:
-    run(playwright)
+    print("Launching browser...")
+
+    browser = playwright.chromium.launch(headless=False)
+    print("Browser launched!")
+
+    page = browser.new_page()
+    print("Page created!")
+
+    page.goto("https://www.google.com")
+    print("Website loaded!")
+
+    page.wait_for_timeout(100)
+
+    print("Closing browser...")
+    browser.close()
+    print("Browser closed!")
+
+print("Finished!")
