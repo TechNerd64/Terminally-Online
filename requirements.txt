@@ -2,3 +2,4 @@ playwright
 Pillow
 pynput
 numpy
+prompt_toolkit
