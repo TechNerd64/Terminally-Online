@@ -21,7 +21,7 @@ def image_to_ascii(image, width=150):
 
     # Convert pixels to ASCII
     pixels = list(image.getdata())
-    characters = [ASCII_ART[int(pixel / 255) * ((len(ASCII_ART) - 1))] for pixel in pixels] 
+    characters = [ASCII_ART[int(pixel / 255 * (len(ASCII_ART) - 1))] for pixel in pixels] 
 
     # Create the ASCII art string by splitting the characters into lines
     rows = ["".join(characters[i:i + width]) for i in range(0, len(characters), width)]

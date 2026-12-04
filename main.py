@@ -5,7 +5,7 @@ print("Starting Test...")
 
 ## Test the capture_website function
 def main():
-    url = "https://en.wikipedia.org/wiki/Main_Page"
+    url = "https://scratch.mit.edu"
     capture = capture_website(url)
     print(capture)
 
