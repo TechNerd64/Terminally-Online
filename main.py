@@ -1,23 +1,16 @@
 from playwright.sync_api import sync_playwright
+from capture import capture_website
 
-print("Starting Playwright...")
+print("Starting Test...")
 
-with sync_playwright() as playwright:
-    print("Launching browser...")
-    browser = playwright.chromium.launch(headless=False)
-    print("Browser launched!")
-    context = browser.new_context(
-        viewport = {"width": 1280, "height": 720}
-    )
+## Test the capture_website function
+def main():
+    url = "https://en.wikipedia.org/wiki/Main_Page"
+    capture = capture_website(url)
+    print(capture)
 
-    page = context.new_page()
-    page.goto("https://www.github.com/TechNerd64")
-    print(f"Navigated to {page.title()}!")
-    print(f"URL: {page.url}")
 
-    page.wait_for_timeout(10000)
-    print("Closing browser...")
-    browser.close()
-    print("Browser closed!")
 
-print("Finished!")
+
+if __name__ == "__main__":
+    main()
