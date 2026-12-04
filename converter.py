@@ -8,12 +8,6 @@ def image_to_ascii(image, width=150):
     image = image.convert("L")
     image = ImageEnhance.Contrast(image).enhance(2)  # Increase contrast for better ASCII representation
 
-    # Sanity checks
-    print(f"Original image size: {image.size}")
-    print("Minimum Brightness", min(image.getdata()))
-    print("Maximum Brightness", max(image.getdata()))
-
-
     # Resize image
     aspect_ratio = image.height / image.width
     height = max(1, int(width * aspect_ratio * 0.5))
