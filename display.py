@@ -14,7 +14,7 @@ def main():
     console = Console()
     
     url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
-    if "https://" or "http://" not in url:
+    if not url.startswith(("https://", "http://")):
         url = "https://" + url
 
     try:

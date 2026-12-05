@@ -6,12 +6,12 @@ import shutil
 ASCII_ART = "@%#*+=-:. "
 
 def image_to_ascii(image):
-    width=shutil.get_terminal_size.columns
     # Prepare the image for processing
     image = image.convert("RGB")
     image = ImageEnhance.Contrast(image).enhance(2)  # Increase contrast for better ASCII representation
 
     # Resize image
+    width = shutil.get_terminal_size().columns - 50
     aspect_ratio = image.height / image.width
     height = max(1, int(width * aspect_ratio * 0.5))
     image = image.resize((width, height), Image.Resampling.LANCZOS)
