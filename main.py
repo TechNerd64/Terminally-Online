@@ -13,4 +13,18 @@ def launch_terminal(starter_script):
         command = f'"{sys.executable}" "{os.path.abspath(starter_script)}"'
         subprocess.Popen([ "osascript", "-e", f'tell application "Terminal" to do script "{command}'])
     else:
-        
+        # Only KDE and Gnome terminals supported so far
+        terminals = [
+            ("konsole", ["-e"]),
+            ("gnome-terminal", ["--"])
+        ]
+
+    for terminal, args in terminals:
+        path = shutil.which(terminal)
+        if path:
+            subprocess.Popen([path, *args, sys.executable, os.path.abspath(starter_script)])
+            return
+
+    raise RuntimeError("No supported terminal found!")
+
+launch_terminal("display.py")

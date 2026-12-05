@@ -26,4 +26,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # TEMP REMOVE THIS LATER!!!  I need to allow constant refreshing of screen
+    while True:
+        main()
