@@ -20,10 +20,15 @@ class DomainCompleter(Completer):
 
         # Only auto-complete the domain ending
         
-        if self.DOMAINS in text:
-            return # Don't suggest if there's already a dot in the URL
-
+        if "." in text:
+            base, ending = text.rsplit(".", 1)
+            prefix = "." + ending
+        else:
+            base = text
+            prefix = ""
+            
         for domain in self.DOMAINS:
-            if text:
-                yield Completion(domain, start_position=0)
+           if domain.startswith(prefix):
+               suggestion = base + domain
+               yield Completion(suggestion, start_position=-len(text))
             
