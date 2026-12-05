@@ -1,6 +1,7 @@
 # Library Imports
 from playwright.sync_api import sync_playwright
 from prompt_toolkit import prompt
+from rich.console import Console
 
 # Local Imports
 from assets.capture import capture_website
@@ -10,6 +11,7 @@ print("Starting Test...")
 
 ## Test the capture_website function
 def main():
+    console = Console()
     
     url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
     if "https://" or "http://" not in url:
@@ -18,7 +20,7 @@ def main():
     try:
         capture = capture_website(url)
         print("Opening URL:", url)
-        print(capture)
+        console.print(capture, end="")
     except:
         print("An Error Occured, please try again!")
 

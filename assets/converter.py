@@ -1,22 +1,30 @@
 from PIL import Image, ImageEnhance
+from rich.text import Text
 
 # Possible ASCII characters to use for the conversion, ordered from darkest to lightest
 ASCII_ART = "@%#*+=-:. "
 
 def image_to_ascii(image, width=150):
-    # Greyscale the image
-    image = image.convert("L")
+    # Prepare the image for processing
+    image = image.convert("RGB")
     image = ImageEnhance.Contrast(image).enhance(2)  # Increase contrast for better ASCII representation
 
     # Resize image
     aspect_ratio = image.height / image.width
     height = max(1, int(width * aspect_ratio * 0.5))
-    image = image.resize((width, height))
+    image = image.resize((width, height), Image.Resampling.LANCZOS)
 
     # Convert pixels to ASCII
     pixels = list(image.getdata())
-    characters = [ASCII_ART[int(pixel / 255 * (len(ASCII_ART) - 1))] for pixel in pixels] 
+    output = Text()
 
-    # Create the ASCII art string by splitting the characters into lines
-    rows = ["".join(characters[i:i + width]) for i in range(0, len(characters), width)]
-    return "\n".join(rows)
+    for y in range(height):
+        for x in range(width):
+           r, g, b = pixels[y * width + x]
+           brightness = (0.299 * r + 0.587 * g + 0.114 * b)
+           character = ASCII_ART[int(brightness / 255 * (len(ASCII_ART) - 1))]
+           # Appen character with COLOR
+           output.append(character, style=f"rgb({r}, {g}, {b})")
+        if y < height - 1:
+            output.append("\n")
+    return output
