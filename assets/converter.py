@@ -8,7 +8,7 @@ ASCII_ART = "@%#*+=-:. "
 def image_to_ascii(image):
     # Prepare the image for processing
     image = image.convert("RGB")
-    image = ImageEnhance.Contrast(image).enhance(2)  # Increase contrast for better ASCII representation
+    image = ImageEnhance.Contrast(image).enhance(1.5)  # Increase contrast for better ASCII representation
 
     # Resize image
     width = shutil.get_terminal_size().columns - 50
