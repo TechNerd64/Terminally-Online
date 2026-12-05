@@ -20,7 +20,7 @@ def main():
     try:
         capture = capture_website(url)
         print("Opening URL:", url)
-        console.print(capture, end="")
+        console.print(capture, end="\n")
     except:
         print("An Error Occured, please try again!")
 

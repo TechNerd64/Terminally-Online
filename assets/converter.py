@@ -1,10 +1,12 @@
 from PIL import Image, ImageEnhance
 from rich.text import Text
+import shutil
 
 # Possible ASCII characters to use for the conversion, ordered from darkest to lightest
 ASCII_ART = "@%#*+=-:. "
 
-def image_to_ascii(image, width=150):
+def image_to_ascii(image):
+    width=shutil.get_terminal_size.columns
     # Prepare the image for processing
     image = image.convert("RGB")
     image = ImageEnhance.Contrast(image).enhance(2)  # Increase contrast for better ASCII representation
@@ -24,7 +26,7 @@ def image_to_ascii(image, width=150):
            brightness = (0.299 * r + 0.587 * g + 0.114 * b)
            character = ASCII_ART[int(brightness / 255 * (len(ASCII_ART) - 1))]
            # Appen character with COLOR
-           output.append(character, style=f"rgb({r}, {g}, {b})")
+           output.append(character, style=f"rgb({r},{g},{b})")
         if y < height - 1:
             output.append("\n")
     return output
