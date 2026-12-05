@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 from PIL import Image
 from io import BytesIO
-from converter import image_to_ascii
+from assets.converter import image_to_ascii
 
 def capture_website(url):
     with sync_playwright() as playwright:

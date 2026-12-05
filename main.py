@@ -4,8 +4,8 @@ from prompt_toolkit import prompt
 import subprocess
 
 # Local Imports
-from capture import capture_website
-from completer import DomainCompleter
+from assets.capture import capture_website
+from assets.completer import DomainCompleter
 
 print("Starting Test...")
 
