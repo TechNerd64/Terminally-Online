@@ -19,3 +19,11 @@ class DomainCompleter(Completer):
         text = document.text_before_cursor
 
         # Only auto-complete the domain ending
+        
+        if self.DOMAINS in text:
+            return # Don't suggest if there's already a dot in the URL
+
+        for domain in self.DOMAINS:
+            if text:
+                yield Completion(domain, start_position=0)
+            

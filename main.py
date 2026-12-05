@@ -1,14 +1,20 @@
+# Library Imports
 from playwright.sync_api import sync_playwright
+from prompt_toolkit import prompt
+
+# Local Imports
 from capture import capture_website
+from completer import DomainCompleter
 
 print("Starting Test...")
 
 ## Test the capture_website function
 def main():
     
-    url = "https://scratch.mit.edu"
+    url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
+
     capture = capture_website(url)
-    print("URL:", url)
+    print("Opening URL:", url)
     print(capture)
 
 
