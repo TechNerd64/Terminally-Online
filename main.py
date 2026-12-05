@@ -1,30 +1,16 @@
-# Library Imports
-from playwright.sync_api import sync_playwright
-from prompt_toolkit import prompt
 import subprocess
+import platform
+import os
+import sys
+import shutil
 
-# Local Imports
-from assets.capture import capture_website
-from assets.completer import DomainCompleter
-
-print("Starting Test...")
-
-## Test the capture_website function
-def main():
-    
-    url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
-    if "https://" or "http://" not in url:
-        url = "https://" + url
-
-    try:
-        capture = capture_website(url)
-        print("Opening URL:", url)
-        print(capture)
-    except:
-        print("An Error Occured, please try again!")
-
-
-
-
-if __name__ == "__main__":
-    main()
+def launch_terminal(starter_script):
+    system = platform.system()
+    print(f"System detected as {system}")
+    if system == "Windows":
+        subprocess.Popen(["cmd", "/c", "start", "cmd", "/k", sys.executable, starter_script], shell=True)
+    elif system == "Darwin":
+        command = f'"{sys.executable}" "{os.path.abspath(starter_script)}"'
+        subprocess.Popen([ "osascript", "-e", f'tell application "Terminal" to do script "{command}'])
+    else:
+        
