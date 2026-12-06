@@ -1,7 +1,8 @@
 # Library Imports
-from playwright.sync_api import sync_playwright
-from prompt_toolkit import prompt
+import asyncio
+from prompt_toolkit import PromptSession
 from rich.console import Console
+import sys
 
 # Local Imports
 from assets.capture import capture_website, launch_browser_process, close_browser_process
@@ -9,33 +10,45 @@ from assets.completer import DomainCompleter
 
 
 print("Starting Test...")
+console = Console()
 
 ## Test the capture_website function
-def main():
-    console = Console()
-    playwright, browser, context, page = launch_browser_process()
+async def main():
+    playwright = None
+    browser = None
+    context = None
+    session = PromptSession(completer=DomainCompleter(), complete_while_typing=True, reserve_space_for_menu=0)
     
-    url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
-    url = url.strip()
-    if not url.startswith(("https://", "http://")):
-        url = "https://" + url
+    console.clear()
 
     try:
+        playwright, browser, context, page = await launch_browser_process()
         while True:
-            try:
+            url = await session.prompt_async("Enter Website: ")
+            url = url.strip()
+            if not url:
+                continue
+            if not url.startswith(("https://", "http://")):
+                url = "https://" + url
+
+            try: 
+                await hard_clear()
                 print("Opening URL:", url)
-                capture = capture_website(url, page)
+                capture = await capture_website(url, page)
                 console.print(capture, end="\n")
             except Exception as e:
                 print(f"An Error Occured: {e}")
-    except KeyboardInterrupt:
-        print("\n Closing \x1B[3Terminally Online\x1B[0m...")
-
     finally:
-         close_browser_process(playwright, browser, context)
+        if playwright is not None:
+            await close_browser_process(playwright, browser, context)
 
-
-
+async def hard_clear():
+    console.clear()
+    sys.stdout.write("\033[3J")
+    sys.stdout.flush()
 
 if __name__ == "__main__":
-    main()
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\nClosing Terminally Online...")

@@ -15,7 +15,7 @@ def launch_terminal(starter_script):
     else:
         # Only KDE and Gnome terminals supported so far
         terminals = [
-            ("konsole", ["-e"]),
+            ("konsole", ["--hold", "-e"]),
             ("gnome-terminal", ["--"])
         ]
 
