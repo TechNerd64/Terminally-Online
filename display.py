@@ -32,10 +32,11 @@ async def main():
                 url = "https://" + url
 
             try: 
-                await hard_clear()
                 print("Opening URL:", url)
                 capture = await capture_website(url, page)
-                console.print(capture, end="\n")
+                await hard_clear()
+                if capture != "no change":
+                    console.print(capture, end="\n")
             except Exception as e:
                 print(f"An Error Occured: {e}")
     finally:
