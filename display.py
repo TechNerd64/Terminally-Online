@@ -17,9 +17,7 @@ console = Console()
 current_url = "https://example.com"
 url_changed = asyncio.Event()
 render_task = None
-refresh_rate = 5
-sleep_rate = 60 / refresh_rate 
-print(sleep_rate)
+
 
 ## Test the capture_website function
 async def main():
