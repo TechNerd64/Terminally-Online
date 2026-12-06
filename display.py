@@ -4,30 +4,38 @@ from prompt_toolkit import prompt
 from rich.console import Console
 
 # Local Imports
-from assets.capture import capture_website
+from assets.capture import capture_website, launch_browser_process, close_browser_process
 from assets.completer import DomainCompleter
+
 
 print("Starting Test...")
 
 ## Test the capture_website function
 def main():
     console = Console()
+    playwright, browser, context, page = launch_browser_process()
     
     url = prompt("Enter Website: ", completer=DomainCompleter(), complete_while_typing=True)
+    url = url.strip()
     if not url.startswith(("https://", "http://")):
         url = "https://" + url
 
     try:
-        capture = capture_website(url)
-        print("Opening URL:", url)
-        console.print(capture, end="\n")
-    except:
-        print("An Error Occured, please try again!")
+        while True:
+            try:
+                print("Opening URL:", url)
+                capture = capture_website(url, page)
+                console.print(capture, end="\n")
+            except Exception as e:
+                print(f"An Error Occured: {e}")
+    except KeyboardInterrupt:
+        print("\n Closing \x1B[3Terminally Online\x1B[0m...")
+
+    finally:
+         close_browser_process(playwright, browser, context)
 
 
 
 
 if __name__ == "__main__":
-    # TEMP REMOVE THIS LATER!!!  I need to allow constant refreshing of screen
-    while True:
-        main()
+    main()
