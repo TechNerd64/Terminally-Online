@@ -1,5 +1,5 @@
 # Terminally Online
-*Terminally Online* is a basic recreaction of a browser in the terminal.  Every pixel is rendered using ascii characters.
+*Terminally Online* is a basic recreaction of a browser in the terminal.  Every pixel is rendered using ascii characters!  I came up with this idea when originally seeing "RetroVerse" a (now-canceled) YSWS all about that "retro-aesthetic".
 
 ## Running Codebase on your own system!
 In order to run this codebase on your own system, first, clone the codebase:
