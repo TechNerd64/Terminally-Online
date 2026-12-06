@@ -25,6 +25,10 @@ def capture_website(url, page):
         return image_to_ascii(image)
 
 def close_browser_process(playwright, browser, context):
-       context.close()
-       browser.close()
-       playwright.stop()
+       try:
+        context.close()
+       finally:
+            try:
+                browser.close()
+            finally:
+                playwright.stop()
