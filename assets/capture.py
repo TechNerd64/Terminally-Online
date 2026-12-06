@@ -3,8 +3,11 @@ from PIL import Image
 from io import BytesIO
 from assets.converter import image_to_ascii
 
+# Set starter url so reloading is more efficent
+url = "https://example.com"
+
 async def launch_browser_process():
-    url = "https://example.com"
+
     playwright = await async_playwright().start()
 
     try: 
@@ -19,8 +22,9 @@ async def launch_browser_process():
          await playwright.stop()
          raise
 
-async def capture_website(url, page):
-        await page.goto(url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
+async def capture_website(requested_page_url, page):
+        if url != requested_page_url: 
+            await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
 
         screenshot = await page.screenshot()
         image = Image.open(BytesIO(screenshot))
