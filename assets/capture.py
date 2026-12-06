@@ -2,6 +2,7 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
 from assets.converter import image_to_ascii
+import asyncio
 
 # Global Variables
 old_ss = None
@@ -26,18 +27,18 @@ async def launch_browser_process():
 # Is the main part, that wraps together multiple systems for capturing and functions
 async def capture_website(requested_page_url, page):
 
-    global url, old_ss
-    bypass = 0
+    global old_ss
+    browser_lock = asyncio.Lock()
 
     if page.url != requested_page_url: 
-        bypass = 1
         old_ss = None
-        await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
+        async with browser_lock:
+            await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
     
     #Capture initial screenshot first
     screenshot = await page.screenshot()
 
-    if old_ss is None or check_image_change(old_ss, screenshot) or bypass == 1:
+    if old_ss is None or check_image_change(old_ss, screenshot):
         old_ss = screenshot
         image = Image.open(BytesIO(screenshot))
         image.load() # Make sure image is fully loaded into memory before processing
