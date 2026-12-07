@@ -75,11 +75,6 @@ async def render_loop(page):
 
         await asyncio.sleep(sleep_rate)
 
-
-async def hard_clear():
-    sys.stdout.write("\033[2J\033[H\033[3J")
-    sys.stdout.flush()
-
 if __name__ == "__main__":
     try:
         asyncio.run(main())

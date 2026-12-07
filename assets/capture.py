@@ -16,7 +16,7 @@ async def launch_browser_process():
     try: 
         browser = await playwright.chromium.launch(headless=True)
         context = await browser.new_context(
-            viewport={"width": 854, "height": 480},
+            viewport={"width": 1024, "height": 576},
             device_scale_factor=1
         )
             
@@ -58,7 +58,9 @@ async def close_browser_process(playwright, browser, context):
 
 # Checks two screenshots with Pillow for differences before processing a whole new render
 def check_image_change(old, new, threshold = 1.0):
-     difference = ImageChops.difference(old, new)
+     old_small = old.resize((160, 90))
+     new_small = new.resize((160, 90))
+     difference = ImageChops.difference(old_small, new_small)
      stats = ImageStat.Stat(difference)
      score = sum(stats.mean) / len(stats.mean)
      return score > threshold
