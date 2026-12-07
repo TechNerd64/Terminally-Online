@@ -1,9 +1,11 @@
 from PIL import Image, ImageEnhance
 from rich.text import Text
 import shutil
+import numpy as np
 
 # Possible ASCII characters to use for the conversion, ordered from darkest to lightest
 ASCII_ART = "@%#*+=-:. "
+ASCII_CHARS = np.array(list(ASCII_ART))
 
 def image_to_ascii(image):
     # Prepare the image for processing
@@ -14,19 +16,27 @@ def image_to_ascii(image):
     width = shutil.get_terminal_size().columns - 50
     aspect_ratio = image.height / image.width
     height = max(1, int(width * aspect_ratio * 0.5))
-    image = image.resize((width, height), Image.Resampling.LANCZOS)
+    image = image.resize((width, height), Image.Resampling.BILINEAR)
 
     # Convert pixels to ASCII
-    pixels = list(image.getdata())
+    pixels = np.asarray(image, dtype=np.uint8)
+    brightness = (
+        0.299 * pixels[:, :, 0] +
+        0.587 * pixels[:, :, 1] +
+        0.114 * pixels[:, :, 2]
+    )
+    indices = (
+        brightness * (len(ASCII_ART) - 1) / 255
+    ).astype(np.uint8)
+    ascii_pixels = ASCII_CHARS[indices]
+
     output = Text()
 
     for y in range(height):
         for x in range(width):
-           r, g, b = pixels[y * width + x]
-           brightness = (0.299 * r + 0.587 * g + 0.114 * b)
-           character = ASCII_ART[int(brightness / 255 * (len(ASCII_ART) - 1))]
+           r, g, b = pixels[y, x]
            # Appen character with COLOR
-           output.append(character, style=f"rgb({r},{g},{b})")
+           output.append(ascii_pixels[y, x], style=f"rgb({r},{g},{b})")
         if y < height - 1:
             output.append("\n")
     return output
