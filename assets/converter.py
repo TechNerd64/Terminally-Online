@@ -1,5 +1,5 @@
 from PIL import Image, ImageEnhance
-from rich.text import Text
+from prompt_toolkit.formatted_text import FormattedText
 import shutil
 import numpy as np
 
@@ -30,12 +30,15 @@ def image_to_ascii(image):
     ).astype(np.uint8)
     ascii_pixels = ASCII_CHARS[indices]
 
-    output = Text()
+    output = []
 
     for y in range(height):
+        current_style = None
+        current_text = []
         for x in range(width):
            r, g, b = pixels[y, x]
-           # Appen character with COLOR
+           style = f"fg:#{r:02x}{g:02x}{b:02x}"
+           # Append character with COLOR
            output.append(ascii_pixels[y, x], style=f"rgb({r},{g},{b})")
         if y < height - 1:
             output.append("\n")
