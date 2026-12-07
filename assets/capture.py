@@ -2,10 +2,11 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
 from assets.converter import image_to_ascii
-import asyncio
+
 
 # Global Variables
 old_ss = None
+last_url_request = None
 
 
 # Launches the browser process in background through a headless instance
@@ -15,7 +16,8 @@ async def launch_browser_process():
     try: 
         browser = await playwright.chromium.launch(headless=True)
         context = await browser.new_context(
-            viewport={"width": 1280, "height": 720}
+            viewport={"width": 854, "height": 480},
+            device_scale_factor=1
         )
             
         page = await context.new_page()
@@ -27,21 +29,19 @@ async def launch_browser_process():
 # Is the main part, that wraps together multiple systems for capturing and functions
 async def capture_website(requested_page_url, page):
 
-    global old_ss
-    browser_lock = asyncio.Lock()
+    global old_ss, last_url_request
 
-    if page.url != requested_page_url: 
+    if last_url_request != requested_page_url: 
         old_ss = None
-        async with browser_lock:
-            await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
+        last_url_request = requested_page_url
+        await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
     
     #Capture initial screenshot first
-    screenshot = await page.screenshot()
+    screenshot = await page.screenshot(type="jpeg", quality=75)
+    image = Image.open(BytesIO(screenshot))
 
-    if old_ss is None or check_image_change(old_ss, screenshot):
-        old_ss = screenshot
-        image = Image.open(BytesIO(screenshot))
-        image.load() # Make sure image is fully loaded into memory before processing
+    if old_ss is None or check_image_change(old_ss, image):
+        old_ss = image.copy()
         return image_to_ascii(image)
     else:
         return "no change"
@@ -58,10 +58,7 @@ async def close_browser_process(playwright, browser, context):
 
 # Checks two screenshots with Pillow for differences before processing a whole new render
 def check_image_change(old, new, threshold = 1.0):
-     old_img = Image.open(BytesIO(old)).convert("RGB")
-     new_img = Image.open(BytesIO(new)).convert("RGB")
-
-     difference = ImageChops.difference(old_img, new_img)
+     difference = ImageChops.difference(old, new)
      stats = ImageStat.Stat(difference)
      score = sum(stats.mean) / len(stats.mean)
      return score > threshold
