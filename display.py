@@ -63,7 +63,7 @@ async def render_loop(page):
             if capture != "no change":
                 def display():
                     # Update terminal screen
-                    console.clear()
+                    sys.stdout.write("\033[H")
                     console.print(capture)
 
                 await run_in_terminal(display)
