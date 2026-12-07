@@ -35,11 +35,27 @@ def image_to_ascii(image):
     for y in range(height):
         current_style = None
         current_text = []
+
         for x in range(width):
-           r, g, b = pixels[y, x]
-           style = f"fg:#{r:02x}{g:02x}{b:02x}"
-           # Append character with COLOR
-           output.append(ascii_pixels[y, x], style=f"rgb({r},{g},{b})")
+            r, g, b = pixels[y, x]
+
+            style = f"fg:#{r:02x}{g:02x}{b:02x}"
+            char = str(ascii_pixels[y, x])
+
+            if style != current_style:
+                if current_text:
+                    output.append((current_style, "".join(current_text)))
+
+                current_style = style
+                current_text = [char]
+
+            else:
+                current_text.append(char)
+
+        if current_text:
+            output.append((current_style, "".join(current_text)))
+
         if y < height - 1:
-            output.append("\n")
-    return output
+            output.append(("", "\n"))
+
+    return FormattedText(output)

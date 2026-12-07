@@ -11,10 +11,8 @@ from assets.capture import (
 from assets.interface import TerminalInterface
 from assets.completer import DomainCompleter
 
-
 refresh_rate = 5
 sleep_rate = 1 / refresh_rate
-
 current_url = "https://example.com"
 
 

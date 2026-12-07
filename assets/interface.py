@@ -5,7 +5,10 @@ from prompt_toolkit.layout.controls import FormattedTextControl
 from prompt_toolkit.widgets import TextArea
 from prompt_toolkit.styles import Style
 from prompt_toolkit.key_binding import KeyBindings
-from assets.completer import  DomainCompleter
+from prompt_toolkit.output import ColorDepth
+
+from assets.completer import DomainCompleter
+
 
 class TerminalInterface:
 
@@ -16,12 +19,11 @@ class TerminalInterface:
 
         # Address Bar
         self.address_bar = TextArea(
-        prompt="Enter Website: ",
-        height=1,
-        multiline=False,
-        completer=DomainCompleter(),
-        complete_while_typing=True,
-        key_bindings=self.kb
+            prompt="Enter Website: ",
+            height=1,
+            multiline=False,
+            completer=DomainCompleter(),
+            complete_while_typing=True
         )
 
         @self.kb.add("enter")
@@ -33,14 +35,9 @@ class TerminalInterface:
                 self.address_bar.text = ""
 
         # Browser Display
-        self.browser_content = FormattedTextControl(
-            text="Terminally Online\nWaiting for webpage..."
-        )
+        self.browser_content = FormattedTextControl(text="Terminally Online\nWaiting for webpage...")
 
-        self.browser_window = Window(
-            content=self.browser_content,
-            wrap_lines=False
-        )
+        self.browser_window = Window(content=self.browser_content,wrap_lines=False)
 
         # Status Bar
         self.status_content = FormattedTextControl(text="Ready | 0 FPS")
@@ -51,7 +48,7 @@ class TerminalInterface:
         root = HSplit([
             self.browser_window,
             self.address_bar,
-            self.status_bar
+            self.status_bar,
         ])
 
         self.application = Application(
@@ -60,18 +57,27 @@ class TerminalInterface:
                 focused_element=self.address_bar
             ),
             full_screen=True,
+            color_depth=ColorDepth.TRUE_COLOR,
             style=Style.from_dict({
-                "": "bg:#000000 #ffffff"
-            })
+                "": "#ffffff"
+            }),
+            key_bindings=self.kb,
+            enable_page_navigation_bindings=True
         )
 
     def get_url(self):
         return self.address_bar.text
+
     def clear_address(self):
         self.address_bar.text = ""
+
     def update_browser(self, content):
         self.browser_content.text = content
+        self.application.invalidate()
+
     def update_status(self, content):
         self.status_content.text = content
+        self.application.invalidate()
+
     async def run(self):
         await self.application.run_async()
