@@ -85,5 +85,9 @@ class TerminalInterface:
         self.status_content.text = content
         self.application.invalidate()
 
+    def update_fps(self, content):
+        self.fps_content.text = content
+        self.application.invalidate()
+
     async def run(self):
         await self.application.run_async()

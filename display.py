@@ -1,6 +1,7 @@
 
 # Library Imports
 import asyncio
+import time
 
 # Local Imports
 from assets.capture import (
@@ -9,9 +10,9 @@ from assets.capture import (
     close_browser_process
 )
 from assets.interface import TerminalInterface
-from assets.completer import DomainCompleter
 
-refresh_rate = 5
+
+refresh_rate = 15
 sleep_rate = 1 / refresh_rate
 current_url = "https://example.com"
 
@@ -58,6 +59,9 @@ async def main():
 
 async def render_loop(page, interface):
     global current_url, sleep_rate
+    frames = 0
+    fps_start = time.perf_counter()
+    actual_fps = 0
 
     while True:
         try:
@@ -67,11 +71,21 @@ async def render_loop(page, interface):
             )
             if capture != "no change":
                 interface.update_browser(capture)
+
+            frames += 1
+            elapsed = time.perf_counter() - fps_start
+            if elapsed >= 1.0:
+                actual_fps = frames / elapsed
+                frames = 0
+                fps_start = time.perf_counter()
+
+            
             interface.update_status(f"Connected | {current_url}")
+            interface.update_fps(f"READY | {round(actual_fps)} FPS")
         except Exception as e:
             interface.update_status(f"Rendering error: {e}")
 
-        await asyncio.sleep(sleep_rate)
+        #await asyncio.sleep(sleep_rate)
 
 if __name__ == "__main__":
     try:
