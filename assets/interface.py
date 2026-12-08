@@ -36,19 +36,25 @@ class TerminalInterface:
 
         # Browser Display
         self.browser_content = FormattedTextControl(text="Terminally Online\nWaiting for webpage...")
-
         self.browser_window = Window(content=self.browser_content,wrap_lines=False)
 
         # Status Bar
         self.status_content = FormattedTextControl(text="Ready | 0 FPS")
-
         self.status_bar = Window(content=self.status_content,height=1)
+
+        # FPS Bar
+        self.fps_content = FormattedTextControl(text="Ready | 0 FPS")
+        self.fps_bar = Window(content=self.fps_content,height=1)
+        
+
+        
 
         # Combine Sections
         root = HSplit([
             self.browser_window,
             self.address_bar,
             self.status_bar,
+            self.fps_bar
         ])
 
         self.application = Application(

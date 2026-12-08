@@ -14,7 +14,7 @@ async def launch_browser_process():
     playwright = await async_playwright().start()
 
     try: 
-        browser = await playwright.chromium.launch(headless=True)
+        browser = await playwright.chromium.launch(headless=False)
         context = await browser.new_context(
             viewport={"width": 1024, "height": 576},
             device_scale_factor=1
