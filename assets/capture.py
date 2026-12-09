@@ -37,7 +37,7 @@ async def capture_website(requested_page_url, page):
         await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
     
     #Capture initial screenshot first
-    screenshot = await page.screenshot(type="jpeg", quality=75)
+    screenshot = await page.screenshot(type="jpeg", quality=70)
     image = Image.open(BytesIO(screenshot))
 
     if old_ss is None or check_image_change(old_ss, image):
