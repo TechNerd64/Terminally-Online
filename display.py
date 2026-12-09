@@ -2,6 +2,7 @@
 # Library Imports
 import asyncio
 import time
+import urllib.parse
 
 # Local Imports
 from assets.capture import (
@@ -32,8 +33,14 @@ async def main():
     def handle_url(url):
         global current_url
 
-        if not url.startswith(("https://", "http://")):
+        if url.startswith(("https://", "http://")):
+                pass
+        elif "." in url and " " not in url:
             url = "https://" + url
+
+        else:
+            params = {"q": url}
+            url = f"https://www.google.com/search?{urllib.parse.urlencode(params)}"
 
         current_url = url
         interface.update_status(f"Loading: {url}")
