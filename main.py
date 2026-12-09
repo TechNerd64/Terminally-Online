@@ -19,7 +19,7 @@ def launch_terminal(starter_script):
             ("gnome-terminal", ["--"])
         ]
 
-    for terminal, args in terminals:
+    for terminal, args in terminals: # type: ignore
         path = shutil.which(terminal)
         if path:
             subprocess.Popen([path, *args, sys.executable, os.path.abspath(starter_script)])
