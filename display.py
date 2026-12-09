@@ -85,7 +85,7 @@ async def render_loop(page, interface):
         except Exception as e:
             interface.update_status(f"Rendering error: {e}")
 
-        #await asyncio.sleep(sleep_rate)
+        await asyncio.sleep(sleep_rate)
 
 if __name__ == "__main__":
     try:
