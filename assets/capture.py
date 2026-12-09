@@ -64,3 +64,10 @@ def check_image_change(old, new, threshold = 1.0):
      stats = ImageStat.Stat(difference)
      score = sum(stats.mean) / len(stats.mean)
      return score > threshold
+
+async def handle_scroll(page, direction, amount=100):
+    if direction == "up":
+        await page.mouse.wheel(0, -amount)
+
+    elif direction == "down":
+        await page.mouse.wheel(0, amount)
