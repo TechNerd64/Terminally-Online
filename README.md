@@ -21,7 +21,10 @@ Finally type:
 python main.py
 ```
 or
-If you are facing errors due to ole python installations:
+If you are facing errors due to an older python installations:
 ```bash
 python3 main.py
 ```
+
+## How was this made?
+*Terminally Online* - as mentioned before - was born out of an idea for making a retro-themed project.  I had heard of programs like [Lynx](https://lynx.invisible-island.net/) before, but had never personally tried it.  So instead of acting like a sane person and simply trying Lynx, I made my own terminal "browser"  Honestly, the hardest part about this was just the sheer amount of learning I had to do to create this program.  For one, I had to learn numpy and playwright to figure out how to properly and efficently process browser feed streams.  
