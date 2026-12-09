@@ -39,8 +39,7 @@ async def main():
             url = "https://" + url
 
         else:
-            params = {"q": url}
-            url = f"https://www.google.com/search?{urllib.parse.urlencode(params)}"
+            url = f"https://www.duckduckgo.com/html/?{urllib.parse.urlencode({"q": url})}"
 
         current_url = url
         interface.update_status(f"Loading: {url}")

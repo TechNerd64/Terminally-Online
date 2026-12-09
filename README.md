@@ -28,3 +28,6 @@ python3 main.py
 
 ## How was this made?
 *Terminally Online* - as mentioned before - was born out of an idea for making a retro-themed project.  I had heard of programs like [Lynx](https://lynx.invisible-island.net/) before, but had never personally tried it.  So instead of acting like a sane person and simply trying Lynx, I made my own terminal "browser"  Honestly, the hardest part about this was just the sheer amount of learning I had to do to create this program.  For one, I had to learn numpy and playwright to figure out how to properly and efficently process browser feed streams.  Additionally, this was a great moment to expand upon my knowledge of image processing from CS50, as this time, I had to process entire frames of a headless browser process into ascii characters.
+
+## Challenges
+*Write this when you get home from work!*
