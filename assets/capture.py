@@ -2,7 +2,7 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
 from pathlib import Path
-from assets.converter import image_to_ascii
+from assets.converter import get_ascii_size, image_to_ascii
 
 
 
@@ -78,3 +78,19 @@ async def handle_scroll(page, direction, amount=100):
 
     elif direction == "down":
         await page.mouse.wheel(0, amount)
+
+async def handle_click(page, x, y):
+    viewport_size = page.viewport_size
+    if viewport_size is None:
+        raise RuntimeError("Bravissimo - you broke something you moron")
+
+    width, height = get_ascii_size(
+        viewport_size["width"],
+        viewport_size["height"]
+    )
+    if not (0 <= x < width and 0 <= y < height):
+        return
+
+    click_x = (x + 0.5) * viewport_size["width"] / width
+    click_y = (y + 0.5) * viewport_size["height"] / height
+    await page.mouse.click(click_x, click_y)

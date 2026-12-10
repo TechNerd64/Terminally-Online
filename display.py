@@ -9,7 +9,8 @@ from assets.capture import (
     capture_website,
     launch_browser_process,
     close_browser_process,
-    handle_scroll
+    handle_scroll,
+    handle_click
 )
 from assets.interface import TerminalInterface
 
@@ -51,6 +52,7 @@ async def main():
     try:
         playwright, browser, context, page = (await launch_browser_process())
         interface.on_scroll = lambda direction: asyncio.create_task(handle_scroll(page, direction)) # type: ignore
+        interface.on_click = lambda x, y: asyncio.create_task(handle_click(page, x, y)) # type: ignore
         render_task = asyncio.create_task(render_loop(page, interface))
         await interface.run()
 
