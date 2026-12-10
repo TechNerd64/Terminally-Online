@@ -16,7 +16,7 @@ from assets.interface import TerminalInterface
 
 refresh_rate = 15
 sleep_rate = 1 / refresh_rate
-current_url = "https://example.com"
+current_url = "homepage"
 
 
 async def main():
@@ -33,7 +33,9 @@ async def main():
     def handle_url(url):
         global current_url
 
-        if url.startswith(("https://", "http://")):
+        if url == "homepage":
+            pass
+        elif url.startswith(("https://", "http://")):
                 pass
         elif "." in url and " " not in url:
             url = "https://" + url

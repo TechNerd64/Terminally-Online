@@ -1,12 +1,16 @@
 from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
+from pathlib import Path
 from assets.converter import image_to_ascii
+
 
 
 # Global Variables
 old_ss = None
 last_url_request = None
+homepage_html = Path("homepage.html").resolve()
+
 
 
 # Launches the browser process in background through a headless instance
@@ -29,12 +33,15 @@ async def launch_browser_process():
 # Is the main part, that wraps together multiple systems for capturing and functions
 async def capture_website(requested_page_url, page):
 
-    global old_ss, last_url_request
+    global old_ss, last_url_request, homepage_html
 
     if last_url_request != requested_page_url: 
         old_ss = None
         last_url_request = requested_page_url
-        await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
+        if requested_page_url == "homepage":
+            await page.goto(homepage_html.as_uri(), wait_until="load")
+        else:
+            await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
     
     #Capture initial screenshot first
     screenshot = await page.screenshot(type="jpeg", quality=70)
