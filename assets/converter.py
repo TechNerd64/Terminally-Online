@@ -7,15 +7,19 @@ import numpy as np
 ASCII_ART = "@%#*+=-:. "
 ASCII_CHARS = np.array(list(ASCII_ART))
 
+def get_ascii_size(image_width, image_height):
+    width = max(1, shutil.get_terminal_size().columns - 50)
+    aspect_ratio = image_height / image_width
+    height = max(1, int(width * aspect_ratio * 0.5))
+    return width, height
+
 def image_to_ascii(image):
     # Prepare the image for processing
     image = image.convert("RGB")
     image = ImageEnhance.Contrast(image).enhance(1.5)  # Increase contrast for better ASCII representation
 
     # Resize image
-    width = shutil.get_terminal_size().columns - 50
-    aspect_ratio = image.height / image.width
-    height = max(1, int(width * aspect_ratio * 0.5))
+    width, height = get_ascii_size(image.width, image.height)
     image = image.resize((width, height), Image.Resampling.BILINEAR)
 
     # Convert pixels to ASCII

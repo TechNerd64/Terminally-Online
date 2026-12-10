@@ -6,15 +6,16 @@ from prompt_toolkit.widgets import TextArea
 from prompt_toolkit.styles import Style
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.output import ColorDepth
-from prompt_toolkit.mouse_events import MouseEventType
+from prompt_toolkit.mouse_events import MouseButton, MouseEventType
 
 from assets.completer import DomainCompleter
 
 class BrowserControl(FormattedTextControl):
 
-    def __init__(self, text, on_scroll):
+    def __init__(self, text, on_scroll, on_click):
         super().__init__(text=text)
         self.on_scroll = on_scroll
+        self.on_click = on_click
 
     def mouse_handler(self, mouse_event):
 
@@ -26,6 +27,13 @@ class BrowserControl(FormattedTextControl):
             self.on_scroll("down")
             return None
 
+        elif (
+            mouse_event.event_type == MouseEventType.MOUSE_UP
+            and mouse_event.button == MouseButton.LEFT
+        ):
+            self.on_click(mouse_event.position.x, mouse_event.position.y)
+            return None
+
         return NotImplemented
 
 class TerminalInterface:
@@ -35,6 +43,7 @@ class TerminalInterface:
         self.kb = KeyBindings()
         self.on_url_submit = lambda url: None
         self.on_scroll = lambda direction: None
+        self.on_click = lambda x, y: None
 
         # Address Bar
         self.address_bar = TextArea(
@@ -54,7 +63,11 @@ class TerminalInterface:
                 self.address_bar.text = ""
 
         # Browser Display
-        self.browser_content = BrowserControl(text="Terminally Online\nWaiting for webpage...", on_scroll=lambda direction: self.on_scroll(direction))
+        self.browser_content = BrowserControl(
+            text="Terminally Online\nWaiting for webpage...",
+            on_scroll=lambda direction: self.on_scroll(direction),
+            on_click=lambda x, y: self.on_click(x, y)
+        )
         self.browser_window = Window(content=self.browser_content,wrap_lines=False)
 
         # Status Bar
