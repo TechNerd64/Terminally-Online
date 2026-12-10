@@ -8,10 +8,16 @@ ASCII_ART = "@%#*+=-:. "
 ASCII_CHARS = np.array(list(ASCII_ART))
 
 def get_ascii_size(image_width, image_height):
-    width = max(1, shutil.get_terminal_size().columns - 50)
-    aspect_ratio = image_height / image_width
-    height = max(1, int(width * aspect_ratio * 0.5))
-    return width, height
+    terminal = shutil.get_terminal_size()
+    max_width = terminal.columns
+    max_height = terminal.lines - 4  #To reserve bottom 4 lines for "UI"
+    ratio = image_width / image_height
+    width = max_width
+    height = int(width / ratio * 0.5)
+    if height > max_height:
+        height = max_height
+        width = int(height * ratio / 0.5)
+    return max(1, width), max(1, height)
 
 def image_to_ascii(image):
     # Prepare the image for processing

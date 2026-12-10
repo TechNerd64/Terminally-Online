@@ -39,4 +39,4 @@ I must admit this project was one of my most dificult to complete.  From full re
 - Google Secrity Measures - Ok, so in order to actual gain the terminal output, Terminally Online launches a headless chromium process in the background and essentially streams a feed from that headless window.  But, because the account isn't logged in to a google account, YouTube will fail to play videos past 1-2 mins (I checked ad-blocker, it's not it).  This was really annoying because it made testing video streaming rather dificult.Additionally, when I was adding more geneeral search integration like how chrome has, Google search ept forcing captchas, but due to terminal limits there is no mouse input, so I had to swtich that integration to duckduckgo.
 
 ## Credits:
-- [GiMaker](https://github.com/GiMakerGit) for helping make mouse controls work.
+- [GiMaker](https://github.com/GiMakerGit) for helping making mouse controls work.

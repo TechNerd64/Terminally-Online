@@ -50,7 +50,7 @@ async def main():
     interface.on_url_submit = handle_url
 
     try:
-        playwright, browser, context, page = (await launch_browser_process())
+        playwright, browser, context, page = (await launch_browser_process()) # type: ignore
         interface.on_scroll = lambda direction: asyncio.create_task(handle_scroll(page, direction)) # type: ignore
         interface.on_click = lambda x, y: asyncio.create_task(handle_click(page, x, y)) # type: ignore
         render_task = asyncio.create_task(render_loop(page, interface))
@@ -80,7 +80,7 @@ async def render_loop(page, interface):
             capture = await capture_website(
                 current_url,
                 page
-            )
+            ) # type: ignore
             if capture != "no change":
                 interface.update_browser(capture)
 
