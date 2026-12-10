@@ -64,7 +64,7 @@ async def close_browser_process(playwright, browser, context):
                 await playwright.stop()
 
 # Checks two screenshots with Pillow for differences before processing a whole new render
-def check_image_change(old, new, threshold = 1.0):
+def check_image_change(old, new, threshold = 0.75):
      old_small = old.resize((160, 90))
      new_small = new.resize((160, 90))
      difference = ImageChops.difference(old_small, new_small)
