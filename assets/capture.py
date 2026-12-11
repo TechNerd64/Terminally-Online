@@ -10,6 +10,7 @@ from assets.converter import get_ascii_size, image_to_ascii
 old_ss = None
 last_url_request = None
 homepage_html = Path("homepage.html").resolve()
+USER_DATA_DIR =  Path("browser_data").resolve()
 
 
 
@@ -18,14 +19,16 @@ async def launch_browser_process():
     playwright = await async_playwright().start()
 
     try: 
-        browser = await playwright.chromium.launch(headless=True, ignore_default_args=["--mute-audio"])
-        context = await browser.new_context(
+        context = await playwright.chromium.launch_persistent_context(
+            user_data_dir=USER_DATA_DIR,
+            headless=False,
+            ignore_default_args=["--mute-audio"],
             viewport={"width": 1024, "height": 576},
-            device_scale_factor=1,
+            device_scale_factor=1
         )
-            
-        page = await context.new_page()
-        return playwright, browser, context, page
+
+        page = context.pages[0] if context.pages else await context.new_page()
+        return playwright, context, page
     except Exception:
          await playwright.stop()
          raise

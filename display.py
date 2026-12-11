@@ -42,7 +42,7 @@ async def main():
             url = "https://" + url
 
         else:
-            url = f"https://www.duckduckgo.com/html/?{urllib.parse.urlencode({"q": url})}"
+            url = f"https://www.duckduckgo.com/html/?{urllib.parse.urlencode({'q': url})}&ia=web"
 
         current_url = url
         interface.update_status(f"Loading: {url}")
@@ -50,7 +50,7 @@ async def main():
     interface.on_url_submit = handle_url
 
     try:
-        playwright, browser, context, page = (await launch_browser_process()) # type: ignore
+        playwright, context, page = await launch_browser_process()
         interface.on_scroll = lambda direction: asyncio.create_task(handle_scroll(page, direction)) # type: ignore
         interface.on_click = lambda x, y: asyncio.create_task(handle_click(page, x, y)) # type: ignore
         render_task = asyncio.create_task(render_loop(page, interface))
@@ -64,8 +64,8 @@ async def main():
         if playwright is not None:
             await close_browser_process(
                 playwright,
-                browser,
-                context
+                context,
+                page # type: ignore
             )
 
 
