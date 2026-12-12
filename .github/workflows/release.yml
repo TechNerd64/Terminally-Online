@@ -26,10 +26,6 @@ jobs:
             platform: linux-x86_64
             extension: ""
 
-          - os: macos-latest
-            platform: macos
-            extension: ""
-
           - os: windows-2022
             platform: windows-x86_64
             extension: ".exe"
