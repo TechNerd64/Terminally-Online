@@ -39,6 +39,9 @@ def launch_terminal(starter_script):
 
         # Restore the original system library environment
         env = os.environ.copy()
+        for key in list(env):
+            if key.startswith("_PYI_"):
+                env.pop(key)
 
         original_ld_path = env.pop("LD_LIBRARY_PATH_ORIG", None)
 
