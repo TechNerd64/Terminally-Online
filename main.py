@@ -13,32 +13,25 @@ if "--display" in sys.argv:
         print("\nClosing Terminally Online...")
     sys.exit(0)
 
-def launch_terminal(starter_script):
+
+def launch_terminal():
     system = platform.system()
     print(f"System detected as {system}")
 
-    if system == "Windows":
-        subprocess.Popen([
-            "cmd", "/c", "start", "cmd", "/k",
-            sys.executable, starter_script
-        ], shell=True)
+    if getattr(sys, "frozen", False):
+        command = [sys.executable, "--display"]
+    else:
+        command = [sys.executable, os.path.abspath(__file__), "--display"]
 
-    elif system == "Darwin":
-        command = f'"{sys.executable}" "{os.path.abspath(starter_script)}"'
-        subprocess.Popen([
-            "osascript", "-e",
-            f'tell application "Terminal" to do script "{command}"'
-        ])
+    if system == "Windows":
+        subprocess.Popen(
+            ["cmd", "/c", "start", "cmd", "/k", *command],
+            shell=True
+        )
 
     else:
-        # Only KDE and Gnome terminals supported so far
-        terminals = [
-            ("konsole", ["--hold", "-e"]),
-            ("gnome-terminal", ["--"])
-        ]
-
-        # Restore the original system library environment
         env = os.environ.copy()
+
         for key in list(env):
             if key.startswith("_PYI_"):
                 env.pop(key)
@@ -50,13 +43,17 @@ def launch_terminal(starter_script):
         else:
             env.pop("LD_LIBRARY_PATH", None)
 
+        terminals = [
+            ("konsole", ["--hold", "-e"]),
+            ("gnome-terminal", ["--"])
+        ]
+
         for terminal, args in terminals:
             path = shutil.which(terminal)
 
             if path:
                 subprocess.Popen(
-                    [path, *args, sys.executable,
-                     os.path.abspath(starter_script)],
+                    [path, *args, *command],
                     env=env
                 )
                 return
@@ -64,4 +61,4 @@ def launch_terminal(starter_script):
         raise RuntimeError("No supported terminal found!")
 
 
-launch_terminal("display.py")
+launch_terminal()
