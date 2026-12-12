@@ -28,8 +28,37 @@
         </style>
     </head>
     <body style="background-color: black;">
+        <h1><span id="line1"></span><span class="cursor">█</span></h1>
+        <h1><span id="line2"></span></h1>
 
-        <h1>Terminally</h1>
-        <h1>Online<span class="cursor"> █</span></h1>
+        <script>
+            const lines = [
+            "Terminally",
+            "Online "
+        ];
+
+            const speed = 100;
+            const line1 = document.getElementById("line1");
+            const line2 = document.getElementById("line2");
+            const cursor = document.querySelector(".cursor");
+
+            async function typeText(element, text) {
+                for (let i = 0; i < text.length; i++) {
+                    element.textContent += text[i];
+                    await new Promise(resolve => setTimeout(resolve, speed));
+                }
+            }
+
+            async function startTyping() {
+                await typeText(line1, lines[0]);
+
+                // Move cursor to the second line
+                line2.after(cursor);
+
+                await typeText(line2, lines[1]);
+            }
+
+            startTyping();
+        </script>
     </body>
 </html>

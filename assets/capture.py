@@ -19,6 +19,7 @@ def get_resource(relative_path):
     return base_path / relative_path 
 
 homepage_html = get_resource("homepage.html")
+error_html = get_resource("errorpage.html")
 USER_DATA_DIR =  Path("browser_data").resolve()
 
 
@@ -29,7 +30,7 @@ async def launch_browser_process():
     try: 
         context = await playwright.chromium.launch_persistent_context(
             user_data_dir=USER_DATA_DIR,
-            headless=True,
+            headless=False,
             ignore_default_args=["--mute-audio"],
             args=["--disable-features=Translate", "--disable-save-password-bubble", "--disable-session-crashed-bubble"],
             viewport={"width": 1024, "height": 576},
@@ -50,10 +51,17 @@ async def capture_website(requested_page_url, page):
     if last_url_request != requested_page_url: 
         old_ss = None
         last_url_request = requested_page_url
-        if requested_page_url == "homepage":
-            await page.goto(homepage_html.as_uri(), wait_until="load")
-        else:
-            await page.goto(requested_page_url, wait_until="domcontentloaded") # Ensure page is fully loaded before taking screenshot
+        try:
+            if requested_page_url == "homepage":
+                await page.goto(homepage_html.as_uri(), wait_until="load")
+            else:
+                await page.goto(requested_page_url, wait_until="domcontentloaded", timeout=15000)
+            
+            content = await page.locator("body").inner_text(timeout=5000)
+            if not content.strip():
+                raise ValueError("Website is empty")
+        except:
+            await page.goto(error_html.as_uri(), wait_until="load")
     
     #Capture initial screenshot first
     screenshot = await page.screenshot(type="jpeg", quality=70)
