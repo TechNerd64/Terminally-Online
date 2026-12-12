@@ -34,7 +34,8 @@ async def launch_browser_process():
             ignore_default_args=["--mute-audio"],
             args=["--disable-features=Translate", "--disable-save-password-bubble", "--disable-session-crashed-bubble"],
             viewport={"width": 1024, "height": 576},
-            device_scale_factor=1
+            device_scale_factor=1,
+            channel="chromium"
         )
 
         page = context.pages[0] if context.pages else await context.new_page()
