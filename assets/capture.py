@@ -31,7 +31,7 @@ async def launch_browser_process():
             user_data_dir=USER_DATA_DIR,
             headless=True,
             ignore_default_args=["--mute-audio"],
-            args=["--disable-features=Translate", "--disable-save-password-bubble"],
+            args=["--disable-features=Translate", "--disable-save-password-bubble", "--disable-session-crashed-bubble"],
             viewport={"width": 1024, "height": 576},
             device_scale_factor=1
         )
