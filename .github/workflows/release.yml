@@ -1,3 +1,4 @@
+
 name: Terminally Online Release
 
 on:
@@ -13,8 +14,10 @@ jobs:
   build:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      contains(join(github.event.commits.*.message, ' '), '#release')
-    
+      contains(toJSON(github.event.commits), '#release')
+
+    timeout-minutes: 60
+
     strategy:
       fail-fast: false
       matrix:
@@ -22,7 +25,7 @@ jobs:
           - os: ubuntu-22.04
             platform: linux-x86_64
             extension: ""
-          
+
           - os: macos-latest
             platform: macos
             extension: ""
@@ -30,10 +33,11 @@ jobs:
           - os: windows-2022
             platform: windows-x86_64
             extension: ".exe"
-    
+
     runs-on: ${{ matrix.os }}
+
     env:
-      PLAYWRIGHT_BROWSER_PATH: "0"
+      PLAYWRIGHT_BROWSERS_PATH: "0"
 
     steps:
       - name: Checkout repository
@@ -42,7 +46,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-verison: "3.12"
+          python-version: "3.12"
           cache: pip
 
       - name: Install Python dependencies
@@ -73,3 +77,11 @@ jobs:
             --add-data "homepage.html${{ runner.os == 'Windows' && ';' || ':' }}." \
             --add-data "errorpage.html${{ runner.os == 'Windows' && ';' || ':' }}." \
             main.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminally-Online-${{ matrix.platform }}
+          path: dist/Terminally-Online${{ matrix.extension }}
+          if-no-files-found: error
+          retention-days: 7
