@@ -30,7 +30,7 @@ async def launch_browser_process():
     try: 
         context = await playwright.chromium.launch_persistent_context(
             user_data_dir=USER_DATA_DIR,
-            headless=False,
+            headless=True,
             ignore_default_args=["--mute-audio"],
             args=["--disable-features=Translate", "--disable-save-password-bubble", "--disable-session-crashed-bubble"],
             viewport={"width": 1024, "height": 576},
