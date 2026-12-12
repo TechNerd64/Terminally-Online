@@ -5,6 +5,7 @@ import numpy as np
 
 # Possible ASCII characters to use for the conversion, ordered from darkest to lightest
 ASCII_ART = "@%#*+=-:. "
+HI_RES = "█▓▒░⣿⣷⣯⣟⡿⢿⣻⣽⣾⣶⣦⣤⣄⣀⡀ "
 ASCII_CHARS = np.array(list(ASCII_ART))
 
 def get_ascii_size(image_width, image_height):
