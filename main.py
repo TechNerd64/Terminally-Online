@@ -3,6 +3,15 @@ import platform
 import os
 import sys
 import shutil
+import display
+import asyncio
+
+if "--display" in sys.argv:
+    try:
+        asyncio.run(display.main())
+    except KeyboardInterrupt:
+        print("\nClosing Terminally Online...")
+    sys.exit(0)
 
 def launch_terminal(starter_script):
     system = platform.system()
