@@ -2,16 +2,24 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
 from pathlib import Path
+import os
+import sys
 from assets.converter import get_ascii_size, image_to_ascii
-
 
 
 # Global Variables
 old_ss = None
 last_url_request = None
-homepage_html = Path("homepage.html").resolve()
-USER_DATA_DIR =  Path("browser_data").resolve()
 
+def get_resource(relative_path):
+    if getattr(sys, "frozen", False):
+        base_path = Path(sys._MEIPASS) # type: ignore
+    else:
+        base_path = Path(__file__).resolve().parent.parent
+    return base_path / relative_path 
+
+homepage_html = get_resource("homepage.html")
+USER_DATA_DIR =  Path("browser_data").resolve()
 
 
 # Launches the browser process in background through a headless instance
