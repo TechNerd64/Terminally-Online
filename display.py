@@ -61,12 +61,8 @@ async def main():
             render_task.cancel()
             await asyncio.gather(render_task,return_exceptions=True)
 
-        if playwright is not None:
-            await close_browser_process(
-                playwright,
-                context,
-                page # type: ignore
-            )
+        if playwright is not None and context is not None:
+            await close_browser_process(playwright, context)
 
 
 async def render_loop(page, interface):

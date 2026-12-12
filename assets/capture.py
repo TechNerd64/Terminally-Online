@@ -74,14 +74,11 @@ async def capture_website(requested_page_url, page):
         return "no change"
 
 # Closes the headless browser process
-async def close_browser_process(playwright, browser, context):
-       try:
+async def close_browser_process(playwright, context):
+    try:
         await context.close()
-       finally:
-            try:
-                await browser.close()
-            finally:
-                await playwright.stop()
+    finally:
+        await playwright.stop()
 
 # Checks two screenshots with Pillow for differences before processing a whole new render
 def check_image_change(old, new, threshold = 0.75):
