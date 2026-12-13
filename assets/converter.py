@@ -3,10 +3,7 @@ from prompt_toolkit.formatted_text import FormattedText
 import shutil
 import numpy as np
 
-# Possible ASCII characters to use for the conversion, ordered from darkest to lightest
-ASCII_ART = "@%#*+=-:. "
-HI_RES = "█▓▒░⣿⣷⣯⣟⡿⢿⣻⣽⣾⣶⣦⣤⣄⣀⡀ "
-ASCII_CHARS = np.array(list(ASCII_ART))
+
 
 def get_ascii_size(image_width, image_height):
     terminal = shutil.get_terminal_size()
@@ -20,7 +17,7 @@ def get_ascii_size(image_width, image_height):
         width = int(height * ratio / 0.5)
     return max(1, width), max(1, height)
 
-def image_to_ascii(image):
+def image_to_ascii(image, hi_res):
     # Prepare the image for processing
     image = image.convert("RGB")
     image = ImageEnhance.Contrast(image).enhance(1.25)  # Increase contrast for better ASCII representation
@@ -36,6 +33,13 @@ def image_to_ascii(image):
         0.587 * pixels[:, :, 1] +
         0.114 * pixels[:, :, 2]
     )
+
+    if hi_res == True:
+        ASCII_ART = "█▓▒░⣿⣷⣯⣟⡿⢿⣻⣽⣾⣶⣦⣤⣄⣀⡀ "
+    else:
+        ASCII_ART = "@%#*+=-:. "
+    ASCII_CHARS = np.array(list(ASCII_ART))
+
     indices = (
         brightness * (len(ASCII_ART) - 1) / 255
     ).astype(np.uint8)

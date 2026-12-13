@@ -30,7 +30,7 @@ async def launch_browser_process():
     try: 
         context = await playwright.chromium.launch_persistent_context(
             user_data_dir=USER_DATA_DIR,
-            headless=True,
+            headless=False,
             ignore_default_args=["--mute-audio"],
             args=["--disable-features=Translate", "--disable-save-password-bubble", "--disable-session-crashed-bubble"],
             viewport={"width": 1024, "height": 576},
@@ -70,7 +70,7 @@ async def capture_website(requested_page_url, page):
 
     if old_ss is None or check_image_change(old_ss, image):
         old_ss = image.copy()
-        return image_to_ascii(image)
+        return image_to_ascii(image, await is_image(page, requested_page_url))
     else:
         return "no change"
 
@@ -112,3 +112,11 @@ async def handle_click(page, x, y):
     click_x = (x + 0.5) * viewport_size["width"] / width
     click_y = (y + 0.5) * viewport_size["height"] / height
     await page.mouse.click(click_x, click_y)
+
+async def is_image(page, url):
+    try:
+        response = await page.request.get(url)
+        type = response.headers.get("content-type", "")
+        return type.startswith("image/")
+    except:
+        return False
