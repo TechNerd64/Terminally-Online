@@ -2,8 +2,8 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 from io import BytesIO
 from pathlib import Path
-import os
 import sys
+import shutil
 from assets.converter import get_ascii_size, image_to_ascii
 
 
@@ -11,6 +11,7 @@ from assets.converter import get_ascii_size, image_to_ascii
 old_ss = None
 last_url_request = None
 current_is_image = False
+old_terminal_size = None
 
 def get_resource(relative_path):
     if getattr(sys, "frozen", False):
@@ -48,7 +49,7 @@ async def launch_browser_process():
 # Is the main part, that wraps together multiple systems for capturing and functions
 async def capture_website(requested_page_url, page):
 
-    global old_ss, last_url_request, homepage_html, current_is_image
+    global old_ss, last_url_request, homepage_html, current_is_image, old_terminal_size
 
     if last_url_request != requested_page_url: 
         old_ss = None
@@ -79,8 +80,12 @@ async def capture_website(requested_page_url, page):
     screenshot = await page.screenshot(type="jpeg", quality=70)
     image = Image.open(BytesIO(screenshot))
 
-    if old_ss is None or check_image_change(old_ss, image):
+    terminal = shutil.get_terminal_size()
+    terminal_size = (terminal.columns, terminal.lines)
+    terminal_resize =  terminal_size != old_terminal_size
+    if old_ss is None or check_image_change(old_ss, image) or terminal_resize:
         old_ss = image.copy()
+        old_terminal_size = terminal_size
         return image_to_ascii(image, current_is_image)
     else:
         return "no change"
