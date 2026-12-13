@@ -10,6 +10,7 @@ from assets.converter import get_ascii_size, image_to_ascii
 # Global Variables
 old_ss = None
 last_url_request = None
+current_is_image = False
 
 def get_resource(relative_path):
     if getattr(sys, "frozen", False):
@@ -47,21 +48,31 @@ async def launch_browser_process():
 # Is the main part, that wraps together multiple systems for capturing and functions
 async def capture_website(requested_page_url, page):
 
-    global old_ss, last_url_request, homepage_html
+    global old_ss, last_url_request, homepage_html, current_is_image
 
     if last_url_request != requested_page_url: 
         old_ss = None
         last_url_request = requested_page_url
+        current_is_image = False
+
         try:
             if requested_page_url == "homepage":
                 await page.goto(homepage_html.as_uri(), wait_until="load")
             else:
-                await page.goto(requested_page_url, wait_until="domcontentloaded", timeout=15000)
-            
-            content = await page.locator("body").inner_text(timeout=5000)
-            if not content.strip():
-                raise ValueError("Website is empty")
-        except:
+                response = await page.goto(requested_page_url, wait_until="domcontentloaded", timeout=15000)
+                if response:
+                    headers = await response.all_headers()
+                    content_type = headers.get("content-type", "")
+                    current_is_image = content_type.startswith("image/")
+
+            if not current_is_image:
+                content = await page.locator("body").inner_text(timeout=5000)
+                if not content.strip():
+                    raise ValueError("Website is empty")
+
+
+        except Exception:
+            current_is_image = False
             await page.goto(error_html.as_uri(), wait_until="load")
     
     #Capture initial screenshot first
@@ -70,7 +81,7 @@ async def capture_website(requested_page_url, page):
 
     if old_ss is None or check_image_change(old_ss, image):
         old_ss = image.copy()
-        return image_to_ascii(image, await is_image(page, requested_page_url))
+        return image_to_ascii(image, current_is_image)
     else:
         return "no change"
 
@@ -112,11 +123,3 @@ async def handle_click(page, x, y):
     click_x = (x + 0.5) * viewport_size["width"] / width
     click_y = (y + 0.5) * viewport_size["height"] / height
     await page.mouse.click(click_x, click_y)
-
-async def is_image(page, url):
-    try:
-        response = await page.request.get(url)
-        type = response.headers.get("content-type", "")
-        return type.startswith("image/")
-    except:
-        return False
