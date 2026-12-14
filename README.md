@@ -1,3 +1,4 @@
+![Terminally Online](thumbnailgif.gif)
 # Terminally Online
 *Terminally Online* is a basic recreaction of a browser in the terminal.  Every pixel is rendered using ascii characters!  I came up with this idea when originally seeing "RetroVerse" a (now-canceled) YSWS all about that "retro-aesthetic".
 
@@ -56,7 +57,7 @@ I must admit this project was one of my most dificult to complete.  From full re
 
 - Capture efficency - So due to the way the terminal screen is rendered, I found it rather hard to optimize to allow for maximum refreshes a second.  This isn't solved, but I'm getting closer with Numpy and tricks like overwriting frames instead of clearing then drawing.
 
-- Google Secrity Measures - Ok, so in order to actual gain the terminal output, Terminally Online launches a headless chromium process in the background and essentially streams a feed from that headless window.  But, because the account isn't logged in to a google account, YouTube will fail to play videos past 1-2 mins (I checked ad-blocker, it's not it).  This was really annoying because it made testing video streaming rather dificult.Additionally, when I was adding more geneeral search integration like how chrome has, Google search ept forcing captchas, but due to terminal limits there is no mouse input, so I had to swtich that integration to duckduckgo.
+- Google Secrity Measures - Ok, so in order to actual gain the terminal output, Terminally Online launches a headless chromium process in the background and essentially streams a feed from that headless window.  But, because the account isn't logged in to a google account, YouTube will fail to play videos past 1-2 mins (I checked ad-blocker, it's not it).  This was really annoying because it made testing video streaming rather dificult.Additionally, when I was adding more geneeral search integration like how chrome has, Google search kept forcing captchas, but due to terminal limits there is no mouse input, so I had to swtich that integration to duckduckgo.
 
 - Headless vs. Headed - So this was a long debate for me, I either, 1) keep headless functionality but deal with constant captchas and some broken pages, or 2) make it headed, but just tell the user to minimize headed browser process when not needing it.  I chose Option #2 after much debate cause it just solved so many issues without possibly breaking some sites Terms of Service.
 
