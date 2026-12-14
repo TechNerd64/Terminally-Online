@@ -27,7 +27,7 @@ If you are facing errors due to an older python installations:
 ```bash
 python3 main.py
 ```
-Upon project start, you will notice a new CMD or Konsole (pretty much you pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  Just don't close it or the program literally crashes :skull:
+Upon project start, you will notice a new CMD or Konsole (pretty much you pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  I have attempted to minimize such pop-ups, but they are inevitable due to the use of Playwright in the project.  Just don't close the chromium window or else the program literally crashes :skull:
 
 ### Packaging/Bundling
 The easiest options for packaging *Terminally Online* is pyinstaller.
