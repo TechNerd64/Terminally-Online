@@ -65,7 +65,7 @@ jobs:
       - name: Build executable
         shell: pwsh
         run: |
-          python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online${{ matrix.extension }} --include-package=playwright --include-package-data=playwright --include-data-files=homepage.html=homepage.html main.py
+          python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online${{ matrix.extension }} --include-package=playwright --include-data-files=homepage.html=homepage.html main.py
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
