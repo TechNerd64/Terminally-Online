@@ -13,7 +13,7 @@ jobs:
   build:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      contains(toJSON(github.event.commits), '#release')
+      contains(toJSON(github.event.commits), '#build')
 
     timeout-minutes: 60
 
@@ -65,7 +65,7 @@ jobs:
       - name: Build executable
         shell: pwsh
         run: |
-          python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online${{ matrix.extension }} --include-package=playwright --playwright-include-browser=all --include-data-files=homepage.html=homepage.html main.py
+          python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online${{ matrix.extension }} --include-package=playwright --playwright-include-browser=chromium --include-data-files=homepage.html=homepage.html --include-data-files=errorpage.html=errorpage.html main.py
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
