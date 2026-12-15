@@ -27,12 +27,12 @@ If you are facing errors due to an older python installations:
 ```bash
 python3 main.py
 ```
-Upon project start, you will notice a new CMD or Konsole (pretty much you pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  I have attempted to minimize such pop-ups, but they are inevitable due to the use of Playwright in the project.  Just don't close the chromium window or else the program literally crashes :skull:
+<sub>*Upon project start, you will notice a new CMD or Konsole (pretty much whatever you have as your pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  I have attempted to minimize such pop-ups, but they are inevitable due to the use of Playwright in the project.  Just don't close the chromium window or else the program literally crashes :skull:*</sub>
 
-### Packaging/Bundling
-The easiest options for packaging *Terminally Online* is ~~pyinstaller~~ Nuitka.
+### Compiling
+The easiest options for compiling *Terminally Online* is ~~pyinstaller~~ [Nuitka](https://nuitka.net/).
 
-Before we can package the project we must first install Nuitka into our venv:
+Before we can compile the project we must first install Nuitka into our venv:
 ```bash
 pip install nuitka
 ```
@@ -48,6 +48,27 @@ Building on Windows:
 python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online.exe --include-package=playwright --playwright-include-browser=all --include-data-files=homepage.html=homepage.html --include-data-files=errorpage.html=errorpage.html main.py
 ```
 *Disclaimer for MacOS users: MacOS is not supported due to me (TechNerd64) being unable to test *Terminally Online's* functionality on the OS.
+
+## Running the Compiled Executables
+
+### Pre-requisites
+All you need to do is "cd" to the appropriate directory (example below):
+```bash
+cd Desktop/{folder-with-program}
+```
+### Running the Program
+On Linux-based systems, this is as easy as:
+```bash
+./Terminally-Online
+```
+
+On Windows:
+```bash
+./Terminally-Online.exe
+```
+### OR, Just double click the executable to run!
+
+<sub>*Upon project start, you will notice a new CMD or Konsole (pretty much you whatever you have as your pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  I have attempted to minimize such pop-ups, but they are inevitable due to the use of Playwright in the project.  Just don't close the chromium window or else the program literally crashes :skull:*</sub>
 
 ## How was this made?
 *Terminally Online* - as mentioned before - was born out of an idea for making a retro-themed project.  I had heard of programs like [Lynx](https://lynx.invisible-island.net/) before, but had never personally tried it.  So instead of acting like a sane person and simply trying Lynx, I made my own terminal "browser"  Honestly, the hardest part about this was just the sheer amount of learning I had to do to create this program.  For one, I had to learn numpy and playwright to figure out how to properly and efficently process browser feed streams.  Additionally, this was a great moment to expand upon my knowledge of image processing from CS50, as this time, I had to process entire frames of a headless browser process into ascii characters.
