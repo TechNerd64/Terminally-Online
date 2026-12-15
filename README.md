@@ -5,6 +5,7 @@
 ## Features
 - Open nearly any website on the internet!
 - Automatic Hi-Res Rendering mode for images file links
+- Custom "UI" (if you can call it that)
 
 ## Running Codebase on your own system!
 ### Developing/Testing
