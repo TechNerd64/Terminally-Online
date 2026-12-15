@@ -30,24 +30,24 @@ python3 main.py
 Upon project start, you will notice a new CMD or Konsole (pretty much you pre-installed console app) window launch along with a seemingly random chromium window with the text TERMINALLY ONLINE on it.  DON'T CLOSE EITHER WINDOW!!!  Just minimize the chromium window and use the terminal window.  Now, if a CAPTCHA or other prompt pops-up on screen, you can always reopen the chromium window to complete it manually, then return to the terminal window.  I have attempted to minimize such pop-ups, but they are inevitable due to the use of Playwright in the project.  Just don't close the chromium window or else the program literally crashes :skull:
 
 ### Packaging/Bundling
-The easiest options for packaging *Terminally Online* is pyinstaller.
+The easiest options for packaging *Terminally Online* is ~~pyinstaller~~ Nuitka.
 
-Before we can package the project we must first install pyinstaller into our venv:
+Before we can package the project we must first install Nuitka into our venv:
 ```bash
-pip install pyinstaller
+pip install nuitka
 ```
-Next, we can use hte following command to actually have pyinstaller *work it's magic*
+Next, we can use the following command to actually have Nuitka *work it's magic*
 
 Building on Linux:
 ```bash
-python -m PyInstaller --noconfirm --clean --onefile --name Terminally-Online --collect-all playwright --add-data "homepage.html:." --add-data "errorpage.html:." main.py
+python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online --include-package=playwright --playwright-include-browser=all --include-data-files=homepage.html=homepage.html --include-data-files=errorpage.html=errorpage.html main.py
 ```
 
 Building on Windows:
 ```bash
-python -m PyInstaller --noconfirm --clean --onefile --name Terminally-Online --collect-all playwright --add-data "homepage.html;." --add-data "errorpage.html;." main.py
+python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online.exe --include-package=playwright --playwright-include-browser=all --include-data-files=homepage.html=homepage.html --include-data-files=errorpage.html=errorpage.html main.py
 ```
-*Disclaimer for MacOS users: MacOS is not supported due to slightly me (TechNerd64) being unable to test *Terminally Online's* functionality on the OS.
+*Disclaimer for MacOS users: MacOS is not supported due to me (TechNerd64) being unable to test *Terminally Online's* functionality on the OS.
 
 ## How was this made?
 *Terminally Online* - as mentioned before - was born out of an idea for making a retro-themed project.  I had heard of programs like [Lynx](https://lynx.invisible-island.net/) before, but had never personally tried it.  So instead of acting like a sane person and simply trying Lynx, I made my own terminal "browser"  Honestly, the hardest part about this was just the sheer amount of learning I had to do to create this program.  For one, I had to learn numpy and playwright to figure out how to properly and efficently process browser feed streams.  Additionally, this was a great moment to expand upon my knowledge of image processing from CS50, as this time, I had to process entire frames of a headless browser process into ascii characters.
@@ -64,4 +64,4 @@ I must admit this project was one of my most dificult to complete.  From full re
 - Headless vs. Headed - So this was a long debate for me, I either, 1) keep headless functionality but deal with constant captchas and some broken pages, or 2) make it headed, but just tell the user to minimize headed browser process when not needing it.  I chose Option #2 after much debate cause it just solved so many issues without possibly breaking some sites Terms of Service.
 
 ## Credits:
-- [GiMaker](https://github.com/GiMakerGit) for helping making mouse controls work and with helping use Nuitka
+- [GiMaker](https://github.com/GiMakerGit) for helping making mouse controls work and with helping use Nuitka.
