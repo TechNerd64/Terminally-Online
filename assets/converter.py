@@ -20,7 +20,7 @@ def get_ascii_size(image_width, image_height):
 def image_to_ascii(image, hi_res):
     # Prepare the image for processing
     image = image.convert("RGB")
-    image = ImageEnhance.Contrast(image).enhance(1.25)  # Increase contrast for better ASCII representation
+    image = ImageEnhance.Contrast(image).enhance(1.15)  # Increase contrast for better ASCII representation
 
     # Resize image
     width, height = get_ascii_size(image.width, image.height)
