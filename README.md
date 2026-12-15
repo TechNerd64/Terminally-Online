@@ -64,4 +64,4 @@ I must admit this project was one of my most dificult to complete.  From full re
 - Headless vs. Headed - So this was a long debate for me, I either, 1) keep headless functionality but deal with constant captchas and some broken pages, or 2) make it headed, but just tell the user to minimize headed browser process when not needing it.  I chose Option #2 after much debate cause it just solved so many issues without possibly breaking some sites Terms of Service.
 
 ## Credits:
-- [GiMaker](https://github.com/GiMakerGit) for helping making mouse controls work.
+- [GiMaker](https://github.com/GiMakerGit) for helping making mouse controls work and with helping use Nuitka
