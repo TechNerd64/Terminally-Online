@@ -37,7 +37,7 @@ python3 main.py
 ### Compiling
 The easiest options for compiling *Terminally Online* is ~~pyinstaller~~ [Nuitka](https://nuitka.net/).
 
-Before we can compile the project we must first install Nuitka into our venv:
+Before we can compile the project, we must first install Nuitka into our venv:
 ```bash
 pip install nuitka
 ```
