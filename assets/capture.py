@@ -64,7 +64,7 @@ async def capture_website(requested_page_url, page):
                 if response:
                     headers = await response.all_headers()
                     content_type = headers.get("content-type", "")
-                    current_is_image = content_type.startswith("image/")
+                    current_is_image = content_type.startswith("image/") or "youtube.com" in requested_page_url
 
             if not current_is_image:
                 content = await page.locator("body").inner_text(timeout=5000)
@@ -98,7 +98,7 @@ async def close_browser_process(playwright, context):
         await playwright.stop()
 
 # Checks two screenshots with Pillow for differences before processing a whole new render
-def check_image_change(old, new, threshold = 0.75):
+def check_image_change(old, new, threshold = 0.25):
      old_small = old.resize((160, 90))
      new_small = new.resize((160, 90))
      difference = ImageChops.difference(old_small, new_small)

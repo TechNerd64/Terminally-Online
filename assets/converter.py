@@ -35,7 +35,7 @@ def image_to_ascii(image, hi_res):
     )
 
     if hi_res == True:
-        ASCII_ART = "⡀⣀⣄⣤⣦⣶⣾⣽⣻⢿⡿⣟⣯⣷⣿░▒▓█"
+        ASCII_ART = "⡀⣀⣄⣤⣦⣶⣾⣽⣻⢿⡿⣟⣯⣷⣿"
     else:
         ASCII_ART = ".:-=+*#%@"
     ASCII_CHARS = np.array(list(ASCII_ART))
