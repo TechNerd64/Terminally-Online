@@ -16,14 +16,19 @@ def get_launch_command():
 def launch_terminal():
     system = platform.system()
     print(f"System detected as {system}")
+
     executable, arguments = get_launch_command()
 
     if system == "Windows":
-        subprocess.Popen(["cmd", "/c", "start", "cmd", "/k", executable, *arguments], shell=True)
+        subprocess.Popen(
+            ["cmd.exe", "/k", executable, *arguments],
+            creationflags=subprocess.CREATE_NEW_CONSOLE # type: ignore
+        )
+        return
+
     elif system == "Darwin":
-        arguments_string = " ".join(f'"{argument}"' for argument in arguments)
-        command = f'"{executable}" {arguments_string}'
-        subprocess.Popen([ "osascript", "-e", f'tell application "Terminal" to do script "{command}'])
+        return  # macOS handling can be added here
+
     else:
         env = os.environ.copy()
 
@@ -43,12 +48,17 @@ def launch_terminal():
             ("gnome-terminal", ["--"])
         ]
 
-    for terminal, args in terminals: # type: ignore
-        path = shutil.which(terminal)
-        if path:
-            subprocess.Popen([path, *args, executable, *arguments])
-            return
+        for terminal, args in terminals:
+            path = shutil.which(terminal)
 
+            if path:
+                subprocess.Popen(
+                    [path, *args, executable, *arguments],
+                    env=env
+                )
+                return
+
+        print("Error: No supported terminal emulator found.")
 
 
 def run_display():
