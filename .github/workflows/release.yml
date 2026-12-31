@@ -52,25 +52,70 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install Nuitka
 
+      - name: Show Nuitka version
+        run: python -m nuitka --version
+
+      # Linux browser installation
       - name: Install Chromium (Linux)
         if: runner.os == 'Linux'
         run: |
           python -m playwright install --with-deps chromium
 
+      # Windows browser installation
       - name: Install Chromium (Windows)
         if: runner.os == 'Windows'
         run: |
           python -m playwright install chromium
 
-      - name: Build executable
+      # Linux compilation - unchanged
+      - name: Build executable (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python -m nuitka \
+            --mode=onefile \
+            --assume-yes-for-downloads \
+            --output-dir=dist \
+            --output-filename=Terminally-Online \
+            --include-package=playwright \
+            --playwright-include-browser=all \
+            --include-data-files=homepage.html=homepage.html \
+            --include-data-files=errorpage.html=errorpage.html \
+            main.py
+
+      # Windows compilation - use previous onefile startup method
+      - name: Build executable (Windows)
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          python -m nuitka --mode=onefile --assume-yes-for-downloads --output-dir=dist --output-filename=Terminally-Online${{ matrix.extension }} --include-package=playwright --playwright-include-browser=all --include-data-files=homepage.html=homepage.html --include-data-files=errorpage.html=errorpage.html main.py
+          python -m nuitka `
+            --mode=onefile `
+            --onefile-no-dll `
+            --assume-yes-for-downloads `
+            --output-dir=dist `
+            --output-filename=Terminally-Online.exe `
+            --include-package=playwright `
+            --playwright-include-browser=all `
+            --include-data-files=homepage.html=homepage.html `
+            --include-data-files=errorpage.html=errorpage.html `
+            main.py
 
-      - name: Upload executable
+      # Upload Linux executable
+      - name: Upload Linux executable
+        if: runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: Terminally-Online-${{ matrix.platform }}
-          path: dist/Terminally-Online${{ matrix.extension }}
+          path: dist/Terminally-Online
+          if-no-files-found: error
+          retention-days: 7
+
+      # Upload Windows executable
+      - name: Upload Windows executable
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminally-Online-${{ matrix.platform }}
+          path: dist/Terminally-Online.exe
           if-no-files-found: error
           retention-days: 7
