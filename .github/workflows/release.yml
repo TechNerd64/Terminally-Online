@@ -91,6 +91,7 @@ jobs:
           python -m nuitka `
             --mode=onefile `
             --onefile-no-dll `
+            --msvc=latest `
             --assume-yes-for-downloads `
             --output-dir=dist `
             --output-filename=Terminally-Online.exe `
@@ -118,4 +119,4 @@ jobs:
           name: Terminally-Online-${{ matrix.platform }}
           path: dist/Terminally-Online.exe
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 7 
